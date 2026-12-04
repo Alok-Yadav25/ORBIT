@@ -1,0 +1,55 @@
+[project]
+name = "orbit-api"
+version = "0.1.0"
+description = "ORBIT — Space Debris Intelligence, Orbital Mechanics & Simulation FastAPI Backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psycopg[binary]>=3.2.0,<4.0.0",
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "sqlalchemy>=2.0.36,<3.0.0",
+    "alembic>=1.14.0,<2.0.0",
+    "httpx>=0.28.0,<1.0.0",
+    "skyfield>=1.49,<2.0",
+    "sgp4>=2.23,<3.0",
+    "numpy>=2.1.0,<3.0.0",
+    "scipy>=1.14.0,<2.0.0",
+    "python-dateutil>=2.9.0,<3.0.0",
+    "groq>=0.13.0,<1.0.0",
+    "scikit-learn>=1.6.0,<2.0.0",
+    "structlog>=24.4.0,<26.0.0",
+    "reportlab>=4.2.5,<5.0.0",
+    "python-multipart>=0.0.20,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.3,<10.0.0",
+    "pytest-asyncio>=1.0.0,<2.0.0",
+    "ruff>=0.8.0,<1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated:starlette.exceptions.StarletteDeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]

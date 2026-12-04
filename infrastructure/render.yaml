@@ -1,0 +1,38 @@
+# Render Free Web Service Blueprint (Prepared locally — DO NOT deploy without explicit user approval)
+services:
+  - type: web
+    name: orbit-api
+    runtime: python
+    plan: free
+    rootDir: .
+    autoDeployTrigger: "off"
+    buildCommand: pip install -e "./services/api"
+    startCommand: cd services/api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: ALLOW_PUBLIC_DEPLOYMENT
+        value: "true"
+      - key: DATABASE_URL
+        sync: false # Set to Supabase PostgreSQL connection string
+      - key: ORBIT_ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false # Set to Vercel Hobby production origin (https://<your-app>.vercel.app)
+      - key: MAX_PROPAGATION_OBJECTS
+        value: "2000"
+      - key: MAX_CONCURRENT_ANALYSIS_JOBS
+        value: "1"
+      - key: MAX_VISIBLE_OBJECTS
+        value: "5000"
+      - key: DATA_RETENTION_DAYS
+        value: "30"
+      - key: HOSTED_DB_BUDGET_MB
+        value: "350"
+      - key: GROQ_ENABLED
+        value: "false"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ML_LAB_ENABLED
+        value: "true"

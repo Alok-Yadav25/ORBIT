@@ -1,0 +1,96 @@
+{
+  "disclaimer": "Synthetic educational datasets for comparing idealized orbital regimes and congestion concepts. Not real tracking observations.",
+  "scenarios": [
+    {
+      "id": "sparse-vs-crowded-leo",
+      "title": "Sparse vs. Crowded LEO Shells",
+      "description": "Illustrates how narrow altitude bands (540-560 km, 780-850 km) concentrate object density compared with sparse intermediate altitudes.",
+      "shells": [
+        {
+          "altitude_km": 420,
+          "label": "Crewed Station Band",
+          "synthetic_count": 18,
+          "inclinations_deg": [
+            41.5,
+            51.6
+          ]
+        },
+        {
+          "altitude_km": 550,
+          "label": "Dense Mega-Constellation Band",
+          "synthetic_count": 320,
+          "inclinations_deg": [
+            43.0,
+            53.0,
+            97.6
+          ]
+        },
+        {
+          "altitude_km": 820,
+          "label": "Legacy Sun-Sync Debris Shell",
+          "synthetic_count": 210,
+          "inclinations_deg": [
+            98.6,
+            99.1
+          ]
+        },
+        {
+          "altitude_km": 1150,
+          "label": "Upper LEO Sparse Transition",
+          "synthetic_count": 42,
+          "inclinations_deg": [
+            70.0,
+            86.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circular-vs-elliptical",
+      "title": "Circular vs. Highly Elliptical Populations",
+      "description": "Compares uniform-speed circular orbits against Keplerian speed variation in Molniya/GTO elliptical paths.",
+      "shells": [
+        {
+          "altitude_km": 600,
+          "eccentricity": 0.001,
+          "label": "Near-Circular LEO",
+          "speed_range_km_s": [
+            7.55,
+            7.57
+          ]
+        },
+        {
+          "altitude_km": 500,
+          "eccentricity": 0.72,
+          "label": "Molniya HEO (500 x 39,800 km)",
+          "speed_range_km_s": [
+            1.51,
+            10.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracking-uncertainty-education",
+      "title": "Epoch Age & Drag Perturbation Concept",
+      "description": "Shows qualitatively why low-altitude objects experience greater atmospheric drag dispersion over time than high-altitude objects.",
+      "bands": [
+        {
+          "altitude_km": 350,
+          "relative_drag_sensitivity": "High",
+          "note": "Thermospheric density varies sharply with solar EUV activity."
+        },
+        {
+          "altitude_km": 800,
+          "relative_drag_sensitivity": "Low-Moderate",
+          "note": "Multi-decade orbital lifetimes amplify fragmentation persistence."
+        },
+        {
+          "altitude_km": 35786,
+          "relative_drag_sensitivity": "Negligible (SRP & Luni-Solar Dominated)",
+          "note": "Perturbations dominated by solar radiation pressure and Moon/Sun gravity."
+        }
+      ]
+    }
+  ]
+}

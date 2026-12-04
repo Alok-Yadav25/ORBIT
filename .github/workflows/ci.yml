@@ -1,0 +1,83 @@
+name: ORBIT Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Strictly CI verification — NO automatic deployment jobs are configured.
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: orbit
+          POSTGRES_PASSWORD: orbit-ci-only
+          POSTGRES_DB: orbit
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U orbit"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: python -m pip install --upgrade pip && pip install -e "./services/api[dev]"
+      - name: Ruff lint
+        run: ruff check services/api
+      - name: Pytest suite
+        run: cd services/api && pytest -v
+      - name: PostgreSQL migrations and schema drift check
+        working-directory: services/api
+        env:
+          DATABASE_URL: postgresql+psycopg://orbit:orbit-ci-only@localhost:5432/orbit
+        run: alembic upgrade head && alembic check
+
+  frontend-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck & ESLint
+        run: pnpm --filter @orbit/web lint
+      - name: Vitest unit & cross-check tests
+        run: pnpm --filter @orbit/web test
+      - name: Next.js production build
+        run: pnpm --filter @orbit/web build
+
+  browser-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+      - run: pip install -e "./services/api"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @orbit/web exec playwright install --with-deps chromium
+      - name: Production browser workflow with isolated fixtures
+        run: pnpm --filter @orbit/web test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-artifacts
+          path: apps/web/test-results/

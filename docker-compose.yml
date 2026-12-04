@@ -1,0 +1,43 @@
+# Optional local/containerized deployment stack.
+# Basic local development does NOT require Docker; use `make setup` and `make dev`.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: sqlite:///./.data/orbit.db
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      GROQ_ENABLED: "false"
+      ML_LAB_ENABLED: "true"
+    volumes:
+      - ./.data:/app/.data
+      - ./.cache:/app/.cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  web:
+    image: node:22-alpine
+    working_dir: /workspace
+    command: sh -c "corepack enable pnpm && pnpm install --frozen-lockfile && pnpm --filter @orbit/web dev"
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
+      INTERNAL_API_URL: http://api:8000
+    volumes:
+      - .:/workspace
+      - orbit_pnpm_store:/root/.local/share/pnpm/store
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  orbit_pnpm_store:
