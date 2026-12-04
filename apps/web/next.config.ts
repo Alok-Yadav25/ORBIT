@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
-import webpack from "webpack";
 
 const emptyModulePath = path.resolve(__dirname, "src/lib/empty-module.ts");
 const satPkgLink = path.resolve(__dirname, "node_modules/satellite.js");
@@ -18,13 +17,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  webpack: (config, { isServer }) => {
+  webpack: (config, { isServer, webpack }) => {
     if (!isServer) {
       config.plugins.push(
         new webpack.DefinePlugin({
           CESIUM_BASE_URL: JSON.stringify("/cesium"),
         }),
-        new webpack.NormalModuleReplacementPlugin(/^node:/, (resource) => {
+        new webpack.NormalModuleReplacementPlugin(/^node:/, (resource: { request: string }) => {
           resource.request = resource.request.replace(/^node:/, "");
         }),
       );
