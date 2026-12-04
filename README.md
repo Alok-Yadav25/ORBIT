@@ -17,8 +17,21 @@ The core application runs locally with SQLite and included fixtures. **No API ke
 
 > Positions are orbital model estimates, not live radar measurements. ORBIT is for education and research, not spacecraft navigation or operational collision avoidance.
 
+## Live deployment
+
+**[Open ORBIT](https://orbit-ebon-seven.vercel.app)** · **[API documentation](https://orbit-api-yqca.onrender.com/docs)** · **[API readiness](https://orbit-api-yqca.onrender.com/api/v1/ready)**
+
+| Component | Provider and plan | Location / link |
+| --- | --- | --- |
+| Next.js frontend | Vercel Hobby | [orbit-ebon-seven.vercel.app](https://orbit-ebon-seven.vercel.app) |
+| FastAPI backend | Render Free Web Service | Singapore · [orbit-api-yqca.onrender.com](https://orbit-api-yqca.onrender.com/docs) |
+| Durable PostgreSQL database | Supabase Free | Singapore · private backend connection |
+
+The public demo starts with **560 labeled educational fixture objects** and two snapshots. Provider refreshes require the administrator token. Render Free sleeps after inactivity, so the first API request can take about a minute. The browser can reuse a previously cached catalog while the API wakes up. All three components use free plans; no paid add-ons are configured.
+
 ## Contents
 
+- [Live deployment](#live-deployment)
 - [What you can do](#what-you-can-do)
 - [How it works](#how-it-works)
 - [Tech stack](#tech-stack)
@@ -337,6 +350,8 @@ Stop `make dev` first: the default browser harness needs ports **3000** and **80
 
 The pre-deployment review on **4 December 2026** passed **42 backend tests, 11 frontend unit tests, and 3 browser workflows**, along with lint, type checks, production build, migration checks, and dependency audits. These are recorded local results; the CI badge shows the current GitHub workflow status.
 
+After deployment, **all three browser workflows also passed against the public Vercel application**: the research workflow, private browser watchlists, and offline catalog recovery. The hosted API passed database readiness and access-control checks. See the [hosted verification details](docs/deployment.md#hosted-verification).
+
 GitHub Actions runs three jobs for pushes and pull requests targeting `main`:
 
 1. **Backend:** install Python dependencies, lint, run pytest, migrate a PostgreSQL service, and check schema drift.
@@ -364,11 +379,11 @@ The frontend is available at `http://localhost:3000` and the API at `http://127.
 
 ## Deployment
 
-The prepared hosting layout is a Next.js frontend on Vercel, a FastAPI service on Render, and PostgreSQL on Supabase. These are configuration files and instructions, not evidence of a live deployment.
+ORBIT is deployed on **Vercel Hobby + Render Free + Supabase Free**. The live links and hosting locations are listed [above](#live-deployment). The API and database share the Singapore region; the frontend is served through Vercel's CDN.
 
-See the [deployment guide](docs/deployment.md) for environment variables, database connection modes, migrations, row-level security, readiness checks, cold starts, and the remaining checks against real hosts. Free-plan terms and resource limits should be checked with the providers before provisioning.
+See the [deployment guide](docs/deployment.md) for the running configuration, setup instructions, environment variables, database connection modes, migrations, row-level security, readiness checks, verification results, and free-plan limitations.
 
-Production startup requires current Alembic migrations. The Render Blueprint explicitly disables automatic deployments, and Vercel builds reject a missing `NEXT_PUBLIC_API_URL`.
+Vercel deploys frontend changes pushed to `main`. Render automatic deployments are disabled: trigger its API deployment manually after backend changes pass CI. API startup runs current Alembic migrations and seeds fixtures only when the catalog is empty. Vercel builds reject a missing `NEXT_PUBLIC_API_URL`. Keep database credentials and the admin token in Render's environment settings.
 
 ## Troubleshooting
 

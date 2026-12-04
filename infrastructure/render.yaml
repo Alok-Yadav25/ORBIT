@@ -34,3 +34,7 @@ services:
         value: "false"
       - key: ML_LAB_ENABLED
         value: "true"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

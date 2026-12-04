@@ -143,6 +143,8 @@ test.describe("ORBIT End-to-End Scientific Workflow", () => {
       await expect(a.getByText(/Your watchlist is empty/)).toBeVisible();
       await b.reload();
       await expect(b.getByText("Private browser B note", { exact: true })).toBeVisible();
+      await b.getByRole("button", { name: "Remove from watchlist" }).click();
+      await expect(b.getByText(/Your watchlist is empty/)).toBeVisible();
     } finally {
       await contextA.close();
       await contextB.close();
@@ -167,7 +169,7 @@ test.describe("ORBIT End-to-End Scientific Workflow", () => {
         });
       } finally { db.close(); }
     });
-    await page.route("http://127.0.0.1:8000/api/v1/**", (route) => route.fulfill({ status: 503, body: "Starting" }));
+    await page.route("**/api/v1/**", (route) => route.fulfill({ status: 503, body: "Starting" }));
     await page.reload();
     await expect(page.getByText("OFFLINE CACHE", { exact: true })).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/ISS \(ZARYA\)/i).first()).toBeVisible();
