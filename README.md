@@ -1,6 +1,7 @@
+<img width="1383" height="841" alt="Screenshot 2026-12-04 at 5 43 32 PM" src="https://github.com/user-attachments/assets/9ab4186a-18a7-4452-83e9-f9f019ca0d8f" />
 <img width="1374" height="848" alt="Screenshot 2026-12-04 at 5 44 23 PM" src="https://github.com/user-attachments/assets/a59a0a2d-3eeb-4bb2-98f0-d563f14d06b8" />
 <img width="1367" height="832" alt="Screenshot 2026-12-04 at 5 43 46 PM" src="https://github.com/user-attachments/assets/5157d582-72dd-48fc-9382-5b2dc9fbf066" />
-<img width="1383" height="841" alt="Screenshot 2026-12-04 at 5 43 32 PM" src="https://github.com/user-attachments/assets/9ab4186a-18a7-4452-83e9-f9f019ca0d8f" />
+
 # ORBIT - Space Debris Intelligence Platform
 
 **Beyond the atmosphere. Into the intelligence of space.**
