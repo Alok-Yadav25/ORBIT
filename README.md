@@ -404,6 +404,8 @@ Read the full [scientific limitations](docs/scientific-limitations.md) and [orbi
 
 Public orbital data comes from **CelesTrak GP/OMM, SATCAT, and SOCRATES**. The globe uses **Natural Earth II** imagery bundled with CesiumJS. Computation and visualization build on the open-source projects listed in the tech stack; their respective licenses and credits apply.
 
+**Plus Jakarta Sans, Space Grotesk, and JetBrains Mono** are bundled locally from the [Google Fonts repository](https://github.com/google/fonts) so builds do not need to download fonts. Their SIL Open Font License notices are included alongside the font files in [`apps/web/src/assets/fonts`](apps/web/src/assets/fonts).
+
 Created by [Alok Yadav](https://github.com/Alok-Yadav25).
 
 ## License
