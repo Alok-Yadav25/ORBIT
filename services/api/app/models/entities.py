@@ -53,7 +53,7 @@ class SpaceObject(Base):
     orbit_center: Mapped[str | None] = mapped_column(String(16), nullable=True)
     orbit_type: Mapped[str | None] = mapped_column(String(16), nullable=True)
     primary_group: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
-    source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True)
+    source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True, index=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
 
     elements: Mapped[list[OrbitalElement]] = relationship(back_populates="space_object")
@@ -70,7 +70,7 @@ class OrbitalElement(Base):
     norad_cat_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("space_objects.norad_cat_id", ondelete="CASCADE"), nullable=False, index=True
     )
-    source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True)
+    source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True, index=True)
     epoch: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
     mean_motion: Mapped[float] = mapped_column(Float, nullable=False)
     eccentricity: Mapped[float] = mapped_column(Float, nullable=False)
@@ -105,7 +105,7 @@ class DatasetSnapshot(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     snapshot_label: Mapped[str] = mapped_column(String(128), nullable=False)
-    source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True)
+    source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id", ondelete="SET NULL"), nullable=True, index=True)
     source_key: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     is_fixture: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     retrieved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, index=True)
@@ -129,7 +129,7 @@ class SnapshotMembership(Base):
         ForeignKey("dataset_snapshots.id", ondelete="CASCADE"), primary_key=True
     )
     orbital_element_id: Mapped[int] = mapped_column(
-        ForeignKey("orbital_elements.id", ondelete="CASCADE"), primary_key=True
+        ForeignKey("orbital_elements.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     norad_cat_id: Mapped[int] = mapped_column(BigInteger, nullable=False, index=True)
     catalog_group: Mapped[str] = mapped_column(String(64), nullable=False, default="general")
@@ -148,7 +148,7 @@ class IngestionJob(Base):
     records_stored: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     records_rejected: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     snapshot_id: Mapped[int | None] = mapped_column(
-        ForeignKey("dataset_snapshots.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("dataset_snapshots.id", ondelete="SET NULL"), nullable=True, index=True
     )
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 
@@ -191,7 +191,7 @@ class EducationalAnalysisRun(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     analysis_type: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     snapshot_id: Mapped[int | None] = mapped_column(
-        ForeignKey("dataset_snapshots.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("dataset_snapshots.id", ondelete="SET NULL"), nullable=True, index=True
     )
     parameters_json: Mapped[dict] = mapped_column(JSON, nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="COMPLETED")
@@ -258,7 +258,7 @@ class GeneratedReport(Base):
     export_format: Mapped[str] = mapped_column(String(16), nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     snapshot_id: Mapped[int | None] = mapped_column(
-        ForeignKey("dataset_snapshots.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("dataset_snapshots.id", ondelete="SET NULL"), nullable=True, index=True
     )
     metadata_json: Mapped[dict] = mapped_column(JSON, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
