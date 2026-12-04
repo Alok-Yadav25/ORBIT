@@ -1,4 +1,4 @@
-# Render Free Web Service Blueprint (Prepared locally — DO NOT deploy without explicit user approval)
+# Render Free Web Service Blueprint. Configure secrets in the hosting environment.
 services:
   - type: web
     name: orbit-api
@@ -7,7 +7,7 @@ services:
     rootDir: .
     autoDeployTrigger: "off"
     buildCommand: pip install -e "./services/api"
-    startCommand: cd services/api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: cd services/api && alembic upgrade head && python ../../scripts/seed_local_db.py && exec uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/ready
     envVars:
       - key: APP_ENV
@@ -32,7 +32,5 @@ services:
         value: "350"
       - key: GROQ_ENABLED
         value: "false"
-      - key: GROQ_API_KEY
-        sync: false
       - key: ML_LAB_ENABLED
         value: "true"

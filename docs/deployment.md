@@ -23,11 +23,12 @@ ORBIT is designed for zero-cost personal non-commercial hosting using:
 
 Configuration is pre-authored in `infrastructure/render.yaml`:
 - **Build Command:** `pip install -e "./services/api"`
-- **Start Command:** `cd services/api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Start Command:** `cd services/api && alembic upgrade head && python ../../scripts/seed_local_db.py && exec uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - **Health Check:** `/api/v1/ready` (`/api/v1/health` remains a liveness endpoint)
 - **Python Runtime:** `.python-version` selects Python 3.12; Render resolves its latest patch release. Remove any conflicting `PYTHON_VERSION` override. See [Render Python versions](https://render.com/docs/python-version).
 - **Auto Deploy:** Disabled explicitly with `autoDeployTrigger: "off"`
 - **Database Readiness Check:** `/api/v1/ready`
+- **Initial Catalog:** An empty database is seeded with the bundled, labeled educational fixtures. Subsequent starts preserve existing snapshots. Authenticated provider refreshes can add current CelesTrak data.
 - **Required Env Vars:**
   - `APP_ENV=production`
   - `ALLOW_PUBLIC_DEPLOYMENT=true`
